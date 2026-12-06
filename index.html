@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<title>Dérivée : vitesse et tangente</title>
+<style>
+:root{--ink:#1B2A41;--muted:#5A6B82;--line:#D5DEE8;--bg:#F6F8FB;--card:#fff;--blue:#2F5BD3;--blueL:#E3EBFB;--red:#D2452F;--redL:#FBE6E2;--green:#23945A;--greenL:#E4F4EA;--amber:#D9822B;--amberL:#FBEEDD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;position:sticky;top:0;z-index:5}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header h1{font-size:17px;margin:0;flex:1}
+.pts{font-size:14px;color:var(--muted);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+h2{font-size:21px;margin:2px 0 6px}h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 8px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px}
+button:hover{border-color:var(--blue)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.m{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:21px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
+.fr>span{padding:0 3px}
+.big{font-size:26px}
+.rule{background:var(--blueL);border-radius:10px;padding:10px 14px;margin:10px 0}
+.warn{background:var(--amberL);border-radius:10px;padding:10px 14px;margin:10px 0}
+.home{display:grid;gap:10px}
+.lvl{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;background:#fff;width:100%}
+.lvl .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blueL);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700}
+.lvl .t{font-weight:600;display:block}.lvl .s{color:var(--muted);font-size:14px}
+.lvl .st{margin-left:auto;font-size:13px;color:var(--green);white-space:nowrap}
+.lvl.done .n{background:var(--greenL);color:var(--green)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 12px}
+.bar>div{height:100%;background:var(--green);transition:width .4s}
+.ex{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.ex.ok{border-color:var(--green);background:#FAFEFB}
+.ex .q{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ex .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--muted);font-size:13px;display:flex;align-items:center;justify-content:center}
+.ex.ok .num{background:var(--green);color:#fff}
+.ex input{font:inherit;font-size:19px;width:120px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px}
+.ex input:focus{outline:none;border-color:var(--blue)}
+.ex .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ex .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ex .opts button{font-family:"Cambria Math","Times New Roman",serif;font-size:18px}
+.ex .opts button.ko{background:var(--redL);border-color:var(--red)}
+.ex .opts button.okb{background:var(--greenL);border-color:var(--green)}
+.fb{border-radius:9px;padding:8px 12px;margin-top:8px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--greenL)}.fb.ko{background:var(--redL)}.fb.hint{background:var(--amberL)}
+.sol{display:none;background:var(--bg);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:8px 12px;margin-top:8px}
+.sol.show{display:block}
+.small{font-size:13px;color:var(--muted)}
+.tiles{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px}
+.tiles .tr{display:flex;gap:6px}
+.tiles .ln{width:100%;height:2px;background:var(--ink);margin:4px 0}
+.tl{min-width:46px;height:44px;border-radius:9px;border:2px solid var(--blue);background:var(--blueL);color:var(--blue);font-family:"Cambria Math","Times New Roman",serif;font-size:21px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 6px;transition:all .3s;user-select:none}
+.tl.sel{background:var(--blue);color:#fff}
+.tl.one{border-color:var(--line);background:#fff}
+.tl.pop{transform:scale(1.18)}
+
+.cw{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:8px 0}
+.side{font-family:"Cambria Math","Times New Roman",serif;font-size:21px;color:var(--green)}
+.tl s{color:#3E4C61;text-decoration:line-through 3px #D2452F;font-size:21px}
+.tl .rest{font-size:17px;color:var(--green);font-weight:700;margin-left:6px;position:relative;top:-10px}
+.tl:has(s){min-width:64px}
+.tl .pos{position:absolute;top:-9px;left:-7px;font-size:10px;font-family:system-ui,sans-serif;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 4px;color:var(--muted)}
+.tl{position:relative}
+.bigln{width:100%;height:3px;background:#D2452F;margin:6px 0}
+.log{font-size:14px;color:var(--muted);margin:4px 0 0 18px;padding:0}
+.log li{margin:2px 0}
+.gh{font-weight:600;background:var(--blueL);border-radius:8px;padding:6px 10px;margin:-2px -4px 8px}
+table.tv{border-collapse:collapse;margin:8px 0;font-family:"Cambria Math","Times New Roman",serif;font-size:18px}
+.tv td,.tv th{border:1.5px solid var(--line);padding:6px 10px;text-align:center}
+.tv th{background:var(--bg);font-weight:normal;color:var(--muted)}
+.tv td.hl{background:var(--greenL);color:var(--green);font-weight:700}
+.wmsg{min-height:26px;margin:8px 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0;min-height:40px}
+.chip{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Cambria Math","Times New Roman",serif;font-size:17px;border:2px solid var(--amber);background:var(--amberL);color:#8A4A10;transition:all .45s}
+.chip.b{border-color:var(--blue);background:var(--blueL);color:var(--blue)}
+.chip.gone{opacity:.15;transform:scale(.6)}
+.chip.neg{border-color:var(--red);background:var(--redL);color:var(--red)}
+.sl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.sl input{flex:1;min-width:120px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+svg text{font-family:"Cambria Math","Times New Roman",serif}
+.steps p{margin:6px 0}
+.cheer{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--green);color:#fff;padding:10px 18px;border-radius:30px;font-weight:600;transition:transform .35s;z-index:9}
+.cheer.show{transform:translateX(-50%) translateY(0)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:8px 0 30px}
+textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
+@media (max-width:480px){.m{font-size:19px}.big{font-size:22px}.ex input{width:100px}.tl{min-width:40px;height:40px;font-size:19px}}
+body{background-color:#FBF6EC;background-image:linear-gradient(rgba(47,91,211,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,211,.08) 1px,transparent 1px);background-size:24px 24px;background-attachment:fixed;font-family:"Nunito","Trebuchet MS",sans-serif}
+h1,h2,h3,.lvl .t{font-family:"Fraunces",Georgia,serif}
+.card{box-shadow:0 6px 18px -12px rgba(27,42,65,.3);border-color:#E4DCCB}
+header{border-bottom:2px solid #1B2A41;background:rgba(255,253,248,.94)}
+.gsv{width:100%;max-width:560px;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.ri{width:70px!important;text-align:center}
+.sol svg{max-width:460px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Vitesse et tangente</h1><span class="pts" id="pts"></span><button onclick="go(0)">Menu</button></div></header>
+<main id="main"></main>
+<div class="cheer" id="cheer"></div>
+<script>
+/* ---------- outils ---------- */
+const KEY='derivee-vitesse-tangente-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const $=s=>document.querySelector(s);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+function red(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]}
+function F(n,d){return `<span class="fr"><span>${n}</span><span>${d}</span></span>`}
+function fv(n,d){[n,d]=red(n,d);if(d===1)return String(n).replace('-','−');const s=n<0?'−':'';return s+F(Math.abs(n),d)}
+function parse(s){
+  s=s.replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');
+  if(!s)return null;
+  let m=s.match(/^(-?\d+)\/(-?\d+)$/);if(m){const n=+m[1],d=+m[2];if(d===0)return null;return{n,d}}
+  m=s.match(/^-?\d+$/);if(m)return{n:+s,d:1};
+  m=s.match(/^-?\d*\.\d+$/);if(m){const k=(s.split('.')[1]||'').length,p=Math.pow(10,k);return{n:Math.round(+s*p),d:p}}
+  return null;
+}
+const PRAISE=['Bravo !','Exact !','Très bien !','Parfait !','Excellent !','Super, continue !'];
+function cheer(t){const c=$('#cheer');c.textContent=t||PRAISE[Math.floor(Math.random()*PRAISE.length)];c.classList.add('show');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('show'),1400)}
+function rec(id){return st[id]||(st[id]={})}
+function totalPts(){let n=0,t=0;LV.forEach(l=>l.ex.forEach((e,i)=>{t++;if((st[l.id]||{})[i]&&st[l.id][i].ok)n++}));return[n,t]}
+function updPts(){const[n,t]=totalPts();$('#pts').textContent=n+' / '+t+' réussis'}
+
+/* ---------- niveaux ---------- */
+const LV=[];
+function L(o){LV.push(o)}
+/* ---------- graph helper ---------- */
+function GR(xr,yr,W,H){W=W||520;H=H||340;const p=30;const X=x=>p+(x-xr[0])/(xr[1]-xr[0])*(W-2*p),Y=y=>p+(yr[1]-y)/(yr[1]-yr[0])*(H-2*p);
+  const g={X,Y,W,H};
+  g.axes=(sx,sy)=>{sx=sx||1;sy=sy||1;let s='';for(let x=Math.ceil(xr[0]/sx)*sx;x<=xr[1];x+=sx)s+=`<line x1="${X(x)}" y1="${Y(yr[0])}" x2="${X(x)}" y2="${Y(yr[1])}" stroke="#E6ECF3"/><text x="${X(x)}" y="${Math.min(Y(0),H-p)+15}" font-size="11" fill="#8A97A8" text-anchor="middle">${x||''}</text>`;
+    for(let y=Math.ceil(yr[0]/sy)*sy;y<=yr[1];y+=sy)s+=`<line x1="${X(xr[0])}" y1="${Y(y)}" x2="${X(xr[1])}" y2="${Y(y)}" stroke="#E6ECF3"/><text x="${Math.max(X(0),p)-6}" y="${Y(y)+4}" font-size="11" fill="#8A97A8" text-anchor="end">${y||''}</text>`;
+    const y0=Math.min(Math.max(0,yr[0]),yr[1]),x0=Math.min(Math.max(0,xr[0]),xr[1]);
+    return s+`<line x1="${X(xr[0])}" y1="${Y(y0)}" x2="${X(xr[1])}" y2="${Y(y0)}" stroke="#8A97A8" stroke-width="1.3"/><line x1="${X(x0)}" y1="${Y(yr[0])}" x2="${X(x0)}" y2="${Y(yr[1])}" stroke="#8A97A8" stroke-width="1.3"/>`};
+  g.curve=(f,col,w,a,b)=>{a=a==null?xr[0]:a;b=b==null?xr[1]:b;let d='',pen=false;for(let i=0;i<=300;i++){const x=a+i*(b-a)/300,y=f(x);if(y<yr[0]-.5||y>yr[1]+.5){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)+' ';pen=true}return `<path d="${d}" fill="none" stroke="${col||'#1B2A41'}" stroke-width="${w||3}"/>`};
+  g.line=(x0,y0,m,col,w,dash)=>{const f=x=>y0+m*(x-x0);return `<clipPath id="cl${W}${H}"><rect x="${p}" y="${p}" width="${W-2*p}" height="${H-2*p}"/></clipPath><line clip-path="url(#cl${W}${H})" x1="${X(xr[0])}" y1="${Y(f(xr[0]))}" x2="${X(xr[1])}" y2="${Y(f(xr[1]))}" stroke="${col}" stroke-width="${w||2.6}" ${dash?'stroke-dasharray="7 5"':''}/>`};
+  g.pt=(x,y,lab,col,dx,dy)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="${col||'#1B2A41'}"/>`+(lab?`<text x="${X(x)+(dx==null?8:dx)}" y="${Y(y)+(dy==null?-8:dy)}" font-size="14" font-weight="700" fill="${col||'#1B2A41'}">${lab}</text>`:'');
+  g.seg=(x1,y1,x2,y2,col,dash,w)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${col}" stroke-width="${w||2}" ${dash?'stroke-dasharray="5 4"':''}/>`;
+  g.txt=(x,y,t,col,anc,sz)=>`<text x="${x}" y="${y}" font-size="${sz||13}" fill="${col||'#1B2A41'}" text-anchor="${anc||'start'}">${t}</text>`;
+  g.svg=inner=>`<svg viewBox="0 0 ${W} ${H}" class="gsv">${inner}</svg>`;
+  return g}
+const nf=x=>{const r=Math.round(x*100)/100;return String(r).replace('.',',').replace('-','−')};
+const BL='#2F5BD3',RD='#D2452F',GN='#23945A',AM='#D9822B',INKc='#1B2A41';
+/* a tangent picture used after several exercises */
+function tanPic(f,df,a,xr,yr,opts){opts=opts||{};const g=GR(xr,yr,460,300);let s=g.axes(opts.sx,opts.sy);if(f)s+=g.curve(f);const fa=f?f(a):opts.fa,m=f?df(a):opts.m;
+  s+=g.line(a,fa,m,RD,2.8);s+=g.seg(a,0,a,fa,BL,true);s+=g.pt(a,fa,'A',INKc);
+  s+=g.seg(a,fa,a+1,fa,AM,true)+g.seg(a+1,fa,a+1,fa+m,RD,true)+g.txt(g.X(a+1)+5,(g.Y(fa)+g.Y(fa+m))/2+4,'pente '+nf(m),RD);
+  s+=g.txt(g.X(a)-6,(g.Y(0)+g.Y(fa))/2,'hauteur '+nf(fa),BL,'end');
+  (opts.pts||[]).forEach(q=>s+=g.pt(q[0],q[1],'',GN));
+  return `<div style="margin-top:8px">${g.svg(s)}</div>`}
+
+const d=t=>20*t-t*t, dd=t=>20-2*t;
+/* ---------- Niveau 1 : vitesse ---------- */
+L({id:'vit',title:'Vitesse moyenne, vitesse instantanée',sub:'une voiture qui freine : la dérivée d\'une distance, c\'est une vitesse',
+intro:()=>`<div class="card"><h2>Une voiture qui freine</h2>
+<p>Une voiture freine sur une route droite. La distance parcourue (en mètres) t secondes après le début du freinage est <span class="m">d(t) = 20t − t²</span>, pour t entre 0 et 10.</p>
+<svg id="road" class="gsv" viewBox="0 0 520 80"></svg>
+<div class="sl">t = <input type="range" id="tt" min="0" max="10" step="0.05" value="2"><b id="ttv">2</b> s &nbsp; <button class="primary" id="run">Démarrer la voiture</button></div>
+<div class="sl">intervalle h = <input type="range" id="hh" min="0.02" max="5" step="0.02" value="4"><b id="hhv">4</b> s</div>
+<div id="dg"></div>
+<div id="dtx" class="steps"></div>
+<div class="rule"><u>Vitesse moyenne</u> entre t et t + h : ${F('d(t + h) − d(t)','h')} = la pente de la <span style="color:#D9822B">sécante</span>.<br>
+<u>Vitesse instantanée</u> à l'instant t (le compteur) : la limite quand h tend vers 0, c'est-à-dire <span style="color:#D2452F">d'(t)</span> = la pente de la <span style="color:#D2452F">tangente</span>.</div>
+<p class="small">Rapproche h de 0 : la sécante orange se colle à la tangente rouge, et la vitesse moyenne se rapproche de la vitesse du compteur. Regarde aussi la tangente à t = 10 : elle est horizontale, la voiture est arrêtée.</p></div>`,
+setup(){
+  const tt=$('#tt'),hh=$('#hh');let anim=null;
+  function draw(){const t=+tt.value,h=+hh.value;$('#ttv').textContent=nf(t);$('#hhv').textContent=nf(h);
+    let r=`<line x1="20" y1="50" x2="500" y2="50" stroke="#8A97A8" stroke-width="10" stroke-linecap="round"/>`;
+    for(let k=0;k<=100;k+=20)r+=`<line x1="${20+k*4.8}" y1="40" x2="${20+k*4.8}" y2="60" stroke="#fff" stroke-width="2"/><text x="${20+k*4.8}" y="76" font-size="11" text-anchor="middle" fill="#5A6B82">${k} m</text>`;
+    const x=20+Math.min(d(t),100)*4.8;r+=`<g transform="translate(${x},0)"><rect x="-22" y="22" width="40" height="18" rx="6" fill="#D2452F"/><rect x="-14" y="14" width="22" height="12" rx="4" fill="#F4B6AA"/><circle cx="-12" cy="42" r="5" fill="#1B2A41"/><circle cx="8" cy="42" r="5" fill="#1B2A41"/></g>`;
+    r+=`<text x="510" y="18" text-anchor="end" font-size="13" fill="#1B2A41">d = ${nf(d(t))} m · compteur : ${nf(dd(t))} m/s</text>`;
+    $('#road').innerHTML=r;
+    const g=GR([0,10.5],[0,110],520,460);let s=g.axes(1,10)+g.curve(d,INKc,3.5,0,10);
+    const h2=Math.min(h,10-t)||0.02;const vm=(d(t+h2)-d(t))/h2;s+=g.line(t,d(t),vm,AM,3,true)+g.seg(t,d(t),t+h2,d(t+h2),AM,false,5)+g.line(t,d(t),dd(t),RD,2.8);s+=g.txt(g.X(t+h2)+8,g.Y(d(t+h2))+18,'sécante',AM,'start',13)+g.txt(g.X(Math.max(t-1.4,0.2)),g.Y(d(t)-dd(t)*1.4)-8,'tangente',RD,'start',13);
+    s+=g.pt(t,d(t),'',INKc)+g.pt(t+h2,d(t+h2),'',AM)+g.txt(g.X(10.3),g.Y(106),'distance d(t) en m','#5A6B82','end',12)+g.txt(g.X(10.3),g.Y(0)-6,'t en s','#5A6B82','end',12);
+    $('#dg').innerHTML=g.svg(s);
+    $('#dtx').innerHTML=`<p>Vitesse moyenne entre ${nf(t)} s et ${nf(t+h2)} s : <b style="color:#D9822B">${nf(vm)} m/s</b> &nbsp;·&nbsp; vitesse instantanée à ${nf(t)} s : <b style="color:#D2452F">d'(${nf(t)}) = ${nf(dd(t))} m/s</b></p>`}
+  tt.oninput=hh.oninput=draw;draw();
+  $('#run').onclick=()=>{if(anim)return;tt.value=0;hh.value=4;anim=setInterval(()=>{if(!document.body.contains(tt)){clearInterval(anim);anim=null;return}tt.value=Math.min(10,+tt.value+.05);draw();if(+tt.value>=10){clearInterval(anim);anim=null}},50)};
+},
+ex:[
+ {head:`d(t) = 20t − t² (d en mètres, t en secondes, 0 ≤ t ≤ 10)`,q:`Calcule d(3).`,a:[51,1],h:'On remplace t par 3 : 20 × 3 − 3² = 60 − 9.'},
+ {q:`Que représente d(3) ?`,t:'c',o:['la distance parcourue 3 secondes après le début du freinage','la vitesse à 3 secondes','la vitesse moyenne'],c:0,h:'d, c\'est une distance : d(3) est une distance (en mètres).'},
+ {q:`d(3 + h) = ?`,t:'c',o:['51 + 14h − h²','51 + 20h − h²','51 − h²'],c:0,h:'20(3 + h) − (3 + h)² = 60 + 20h − (9 + 6h + h²) = 51 + 14h − h². Attention au moins devant la parenthèse.'},
+ {q:`Vitesse moyenne entre 3 et 3 + h : ${F('d(3 + h) − d(3)','h')} = ?`,t:'c',o:['14 − h','14h − h²','14'],c:0,h:'d(3 + h) − d(3) = 14h − h². On divise chaque morceau par h : 14 − h.'},
+ {q:`Vitesse moyenne entre 3 s et 5 s (h = 2), en m/s ?`,a:[12,1],h:'14 − 2. Vérifie : (d(5) − d(3)) / 2 = (75 − 51) / 2.'},
+ {q:`Vitesse instantanée à t = 3, en m/s ?`,a:[14,1],h:'Quand h tend vers 0, 14 − h tend vers 14.',win:()=>tanPic(d,dd,3,[0,11],[0,110],{sy:20})},
+ {q:`Vitesse instantanée à t = 7, en m/s ?`,a:[6,1],h:'Même méthode : d(7 + h) − d(7) = 6h − h², donc le taux vaut 6 − h, qui tend vers 6.'},
+ {q:`La voiture ralentit : à 3 s elle roule à 14 m/s, à 7 s à 6 m/s. À quel instant s'arrête-t-elle ? (la vitesse est nulle)`,a:[10,1],h:'On perd 8 m/s en 4 s, donc 2 m/s par seconde : la vitesse est 20 − 2t. Elle vaut 0 pour t = 10. Sur le graphique, la tangente à t = 10 est horizontale.',win:()=>tanPic(d,dd,10,[0,12],[0,120],{sy:20})},
+ {q:`Distance de freinage : quelle distance la voiture a-t-elle parcourue quand elle s'arrête ?`,a:[100,1],h:'d(10) = 200 − 100.'},
+ {q:`Sur le graphique de d, la vitesse instantanée à t = 3 est…`,t:'c',o:['la pente de la tangente en t = 3','la hauteur du point d\'abscisse 3','la pente de la sécante entre 0 et 3'],c:0,h:'La hauteur, c\'est la distance d(3). La pente de la tangente, c\'est la vitesse d\'(3).'}
+]});
+
+/* ---------- Niveau 2 : f(a) ou f'(a) ---------- */
+const FS=[{n:'x² − 4x + 1',f:x=>x*x-4*x+1,d:x=>2*x-4,xr:[-1,6],yr:[-4,7]},{n:'2x² + x − 1',f:x=>2*x*x+x-1,d:x=>4*x+1,xr:[-3,2],yr:[-3,8]},{n:'−x²/2 + 3x − 1',f:x=>-x*x/2+3*x-1,d:x=>-x+3,xr:[-1,7],yr:[-3,5]}];
+L({id:'fa',title:'f(a) ou f\'(a) ?',sub:'une hauteur ou une pente',
+intro:()=>`<div class="card"><h2>Deux nombres, deux rôles différents</h2>
+<div class="rule"><span style="color:#2F5BD3"><u>f(a)</u> = une <u>hauteur</u></span> : l'ordonnée du point A de la courbe. On l'obtient en remplaçant x par a dans <u>f(x)</u>.<br>
+<span style="color:#D2452F"><u>f'(a)</u> = une <u>pente</u></span> : l'inclinaison de la tangente en A (on avance de 1, on monte de f'(a)).</div>
+<div class="tabs" id="fsT"></div>
+<div class="sl">a = <input type="range" id="fa" min="-1" max="5" step="0.5" value="3"><b id="fav">3</b></div>
+<div id="fg"></div><div id="ftx" class="steps"></div>
+<button id="trap">Piège : échanger f(a) et f'(a)</button>
+<div class="warn" id="trapx" style="display:none"></div></div>
+`,
+setup(){
+  let k=0,trap=false;tabsFS();
+  function tabsFS(){const T=$('#fsT');FS.forEach((x,i)=>{const b=document.createElement('button');b.textContent='f(x) = '+x.n;b.onclick=()=>{k=i;trap=false;setR();draw()};T.appendChild(b)})}
+  function setR(){const F=FS[k];$('#fa').min=F.xr[0]+.5;$('#fa').max=F.xr[1]-1.5;$('#fa').value=k===1?-1:k===0?3:2}
+  function draw(){$('#fsT').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));const F=FS[k],a=+$('#fa').value,fa=F.f(a),m=F.d(a);$('#fav').textContent=nf(a);
+    const g=GR(F.xr,F.yr,520,340);let s=g.axes()+g.curve(F.f)+g.line(a,fa,m,RD,2.8);
+    if(trap)s+=g.line(a,m,fa,'#8A97A8',2.4,true);
+    s+=g.seg(a,0,a,fa,BL,true,2.5)+g.txt(g.X(a)-6,(g.Y(0)+g.Y(fa))/2+4,'f(a) = '+nf(fa),BL,'end');
+    s+=g.seg(a,fa,a+1,fa,AM,true)+g.seg(a+1,fa,a+1,fa+m,RD,true,2.5)+g.txt(g.X(a+1)+6,(g.Y(fa)+g.Y(fa+m))/2+4,"f'(a) = "+nf(m),RD)+g.txt((g.X(a)+g.X(a+1))/2,g.Y(fa)+(m>0?16:-6),'+1',AM,'middle');
+    s+=g.pt(a,fa,'A',INKc,-18,-8);$('#fg').innerHTML=g.svg(s);
+    const p=fa-m*a;
+    $('#ftx').innerHTML=`<p>Point de contact : A(<b>${nf(a)}</b> ; <b style="color:#2F5BD3">${nf(fa)}</b>) &nbsp; · &nbsp; pente : <b style="color:#D2452F">${nf(m)}</b></p>
+    <p class="m" style="font-size:17px">1) pente : y = <span style="color:#D2452F">${nf(m)}</span>x + p<br>2) A(${nf(a)} ; <span style="color:#2F5BD3">${nf(fa)}</span>) est sur la tangente : <span style="color:#2F5BD3">${nf(fa)}</span> = <span style="color:#D2452F">${nf(m)}</span> × ${a<0?'('+nf(a)+')':nf(a)} + p, donc p = ${nf(p)}<br>3) tangente : y = ${nf(m)}x ${p<0?'− '+nf(-p):'+ '+nf(p)}</p>`;
+    $('#trapx').style.display=trap?'block':'none';
+    $('#trapx').innerHTML=`La droite grise utilise f(a) = ${nf(fa)} comme pente et f'(a) = ${nf(m)} comme hauteur du point A. ${Math.abs(m-fa)<1e-9?'Ici les deux nombres sont égaux, change a pour voir le problème.':'Elle ne passe même pas par A : ce n\'est pas la tangente.'}`}
+  $('#fa').oninput=draw;$('#trap').onclick=()=>{trap=!trap;draw()};setR();draw();
+
+},
+ex:[
+ {q:`La hauteur du point de la courbe d'abscisse 3, c'est…`,t:'c',o:['f(3)',"f'(3)"],c:0,h:'La hauteur (l\'ordonnée) du point, c\'est la valeur de la fonction : f(3).'},
+ {q:`La pente de la tangente au point d'abscisse 3, c'est…`,t:'c',o:['f(3)',"f'(3)"],c:1,h:'Le nombre dérivé, c\'est la pente de la tangente.'},
+ {q:`Pour calculer f(3), on remplace x par 3 dans…`,t:'c',o:['f(x)',"f'(x)",'l\'équation de la tangente'],c:0,h:'f(3) se calcule avec l\'expression de f.'},
+ {q:`Le point de contact de la tangente en a = 3 a pour coordonnées…`,t:'c',o:['(3 ; f(3))',"(3 ; f'(3))","(f(3) ; f'(3))"],c:0,h:'Un point de la courbe : abscisse 3, ordonnée f(3).'},
+ {q:`Dans l'équation y = mx + p de la tangente en a, le coefficient directeur m vaut…`,t:'c',o:["f'(a)",'f(a)','a'],c:0,h:'Le coefficient directeur, c\'est la pente : f\'(a).'},
+ {head:`Lecture graphique : la courbe de f et sa tangente au point d'abscisse 2`,q:`f(2) = ?`,qfig:()=>tanPic(x=>-x*x/2+3*x-1,x=>-x+3,2,[-1,6],[-2,5]),a:[3,1],h:'La hauteur du point A : on lit son ordonnée.'},
+ {q:`f'(2) = ?`,a:[1,1],h:'Depuis A, on avance de 1 sur la tangente : de combien monte-t-on ?'},
+ {head:`Même fonction, tangente au point d'abscisse 4`,q:`f(4) = ?`,qfig:()=>tanPic(x=>-x*x/2+3*x-1,x=>-x+3,4,[-1,7],[-2,5]),a:[3,1],h:'L\'ordonnée du point A.'},
+ {q:`f'(4) = ?`,a:[-1,1],h:'On avance de 1, on descend de 1 : la pente est négative.'}
+]});
+
+/* ---------- Niveau 3 : tangente donnée par deux points ---------- */
+function linePic(a,pts,m,fa,xr,yr){const g=GR(xr,yr,460,300);let s=g.axes();if(fa!=null)s+=g.curve(x=>fa+m*(x-a)+0.45*(x-a)*(x-a)-0.08*(x-a)**3,INKc,3);s+=g.line(pts[0][0],pts[0][1],m,RD,2.8);pts.forEach(q=>s+=g.pt(q[0],q[1],`(${nf(q[0])} ; ${nf(q[1])})`,GN,8,-8));
+  s+=g.seg(a,yr[0],a,yr[1],'#8A97A8',true,1.5)+g.txt(g.X(a)+4,g.Y(yr[1])+14,'x = '+nf(a),'#5A6B82');
+  if(fa!=null)s+=g.pt(a,fa,'A',BL,-18,-10)+g.txt(g.X(a)+8,g.Y(fa)+18,'f('+nf(a)+') = '+nf(fa),BL);
+  return `<div style="margin-top:8px">${g.svg(s)}</div>`}
+L({id:'deux',title:'La tangente passe par deux points',sub:'retrouver f(a) et f\'(a)',lockAll:1,
+intro:()=>`<div class="card"><h2>La tangente passe par deux points : que vaut f(a), que vaut f'(a) ?</h2>
+<div class="rule">La tangente en a <u>touche</u> la courbe au point A(a ; f(a)). Donc :<br>
+· <span style="color:#D2452F">f'(a)</span> = la <u>pente</u> de la tangente = ${F('y<sub>2</sub> − y<sub>1</sub>','x<sub>2</sub> − x<sub>1</sub>')} avec les deux points.<br>
+· <span style="color:#2F5BD3">f(a)</span> = la <u>hauteur</u> de la tangente quand x = a (le point A est à la fois sur la courbe et sur la tangente).</div>
+<p>Méthode : 1) la pente avec les deux points ; 2) l'équation y = mx + p de la tangente ; 3) on remplace x par a dans cette équation pour obtenir f(a).</p>
+<div class="warn">Les deux points donnés ne sont <u>pas</u> sur la courbe : ils sont seulement sur la tangente. Le seul point commun, c'est A.</div></div>
+<div class="card"><h2>Voir la situation sur une courbe au hasard</h2>
+<p>La courbe de f est en noir, sa tangente en a en rouge. Les deux points verts P et Q sont sur la tangente, pas sur la courbe : c'est eux que l'énoncé donne.</p>
+<button class="primary" id="rnd">Nouvelle fonction au hasard</button> <button id="rwalk">Faire avancer le point A</button>
+<div class="sl">a = <input type="range" id="ra" min="-3" max="3" step="0.02" value="-1"><b id="rav"></b></div>
+<div id="rg"></div><div id="rtx" class="steps"></div></div>`,
+setup(){
+  let R=null,yr=[-3,3],walk=null;
+  function newR(){const r=(a,b)=>a+Math.random()*(b-a);const A1=r(1,2),w1=r(.6,1.2),p1=r(0,6.3),A2=r(.3,.8),w2=r(1.4,2.2),p2=r(0,6.3),c=r(-.25,.25),k=r(-1,1);
+    R=x=>A1*Math.sin(w1*x+p1)+A2*Math.sin(w2*x+p2)+c*x+k;let lo=1e9,hi=-1e9;for(let x=-5;x<=5;x+=.05){const y=R(x);lo=Math.min(lo,y);hi=Math.max(hi,y)}yr=[Math.floor(lo-2.5),Math.ceil(hi+2.5)]}
+  const dR=x=>(R(x+1e-4)-R(x-1e-4))/2e-4;
+  function drawR(){const a=+$('#ra').value,fa=R(a),m=dR(a);$('#rav').textContent=nf(a);const g=GR([-5,5],yr,520,360);
+    const xp=a-1.8,xq=a+1.8,yp=fa+m*(xp-a),yq=fa+m*(xq-a);
+    let s2=g.axes()+g.curve(R)+g.line(a,fa,m,RD,3)+g.seg(a,yr[0],a,yr[1],'#B9C4D2',true,1.2)+g.pt(xp,yp,'P',GN,-6,-10)+g.pt(xq,yq,'Q',GN,6,-10)+g.pt(a,fa,'A',BL,-20,18);
+    $('#rg').innerHTML=g.svg(s2);
+    $('#rtx').innerHTML=`<p>P(${nf(xp)} ; ${nf(yp)}) et Q(${nf(xq)} ; ${nf(yq)}) sont sur la tangente.</p>
+    <p><span style="color:#D2452F">f'(${nf(a)})</span> = pente de (PQ) = ${F('y<sub>Q</sub> − y<sub>P</sub>','x<sub>Q</sub> − x<sub>P</sub>')} = ${F(nf(yq)+' − '+(yp<0?'('+nf(yp)+')':nf(yp)),nf(xq)+' − '+(xp<0?'('+nf(xp)+')':nf(xp)))} ≈ <b style="color:#D2452F">${nf(m)}</b></p>
+    <p><span style="color:#2F5BD3">f(${nf(a)})</span> = la hauteur de la tangente pour x = ${nf(a)}, c'est-à-dire du point A ≈ <b style="color:#2F5BD3">${nf(fa)}</b></p>`}
+  newR();drawR();$('#ra').oninput=drawR;$('#rnd').onclick=()=>{newR();drawR()};
+  $('#rwalk').onclick=()=>{if(walk)return;let a=-3;walk=setInterval(()=>{if(!document.body.contains($('#ra')||document.createElement('i'))){clearInterval(walk);walk=null;return}a+=.03;$('#ra').value=a;drawR();if(a>=3){clearInterval(walk);walk=null}},40)};
+},
+ex:[
+ {head:`La tangente à la courbe de f en a = 1 passe par les points (−1 ; −3) et (3 ; 5).`,qfig:()=>linePic(1,[[-1,-3],[3,5]],2,null,[-3,5],[-5,7]),q:`f'(1), c'est…`,t:'c',o:['la pente de cette tangente','l\'ordonnée du point (−1 ; −3)','f(1)'],c:0,h:'Le nombre dérivé en 1 est la pente de la tangente en 1.'},
+ {q:`Calcule f'(1).`,a:[2,1],h:'Pente = (5 − (−3)) / (3 − (−1)) = 8 / 4.'},
+ {q:`Équation de la tangente : y = m x + p.`,t:'eq',a:[[2,1],[-1,1]],h:'m = 2. La droite passe par (−1 ; −3) : −3 = 2 × (−1) + p, donc p = −1.'},
+ {q:`Calcule f(1).`,a:[1,1],h:'A est sur la tangente : on remplace x par 1 dans y = 2x − 1.',win:()=>linePic(1,[[-1,-3],[3,5]],2,1,[-3,5],[-5,7])},
+ {head:`La tangente à la courbe de f en a = −2 passe par les points (0 ; 1) et (2 ; −3).`,qfig:()=>linePic(-2,[[0,1],[2,-3]],-2,null,[-4,4],[-5,7]),q:`Calcule f'(−2).`,a:[-2,1],h:'Pente = (−3 − 1) / (2 − 0) = −4 / 2.'},
+ {q:`Équation de la tangente : y = m x + p.`,t:'eq',a:[[-2,1],[1,1]],h:'m = −2, et la droite passe par (0 ; 1) : p = 1 (c\'est l\'ordonnée à l\'origine).'},
+ {q:`Calcule f(−2).`,a:[5,1],h:'y = −2 × (−2) + 1.',win:()=>linePic(-2,[[0,1],[2,-3]],-2,5,[-4,4],[-5,7])},
+ {head:`La tangente à la courbe de f en a = −1 passe par les points (1 ; 2) et (−3 ; −4).`,qfig:()=>linePic(-1,[[1,2],[-3,-4]],1.5,null,[-5,3],[-6,4]),q:`Calcule f'(−1).`,a:[3,2],h:'Pente = (−4 − 2) / (−3 − 1) = −6 / −4. Simplifie.'},
+ {q:`Équation de la tangente : y = m x + p.`,t:'eq',a:[[3,2],[1,2]],h:'2 = 3/2 × 1 + p, donc p = 2 − 3/2 = 1/2.'},
+ {q:`Calcule f(−1).`,a:[-1,1],h:'y = 3/2 × (−1) + 1/2 = −3/2 + 1/2.',win:()=>linePic(-1,[[1,2],[-3,-4]],1.5,-1,[-5,3],[-6,4])}
+]});
+
+/* ---------- Niveau 4 : équation de la tangente ---------- */
+L({id:'eqt',title:'Équation de la tangente',sub:'une pente, un point, et c\'est tout',lockAll:1,
+intro:()=>`<div class="card"><h2>Trouver la tangente avec du bon sens</h2>
+<p>Une tangente, c'est une droite : son équation est <span class="m">y = mx + p</span>. Il suffit de répondre à deux questions.</p>
+<div class="rule"><u>1. Quelle est sa pente ?</u> &nbsp;m = <span style="color:#D2452F">f'(a)</span>, la pente de la courbe en a.<br>
+<u>2. Par quel point passe-t-elle ?</u> &nbsp;Par le point de contact A(a ; <span style="color:#2F5BD3">f(a)</span>). On remplace x par a et y par f(a) dans y = mx + p pour trouver p.</div>
+<p><u>Exemple.</u> f(x) = x² − 4x + 1 en a = 3. f'(3) = 2, donc y = 2x + p. f(3) = −2, donc A(3 ; −2) : −2 = 2 × 3 + p, p = −8. Tangente : <span class="m">y = 2x − 8</span>.</p>
+<div class="warn"><u>Vérification</u> : en remplaçant x par a dans ton équation, tu dois retrouver f(a). Ici 2 × 3 − 8 = −2. Bien.</div>
+<details style="margin-top:8px"><summary class="small" style="cursor:pointer">Raccourci (facultatif) : la formule du cours</summary>
+<p>En faisant la même chose avec des lettres : f(a) = f'(a) × a + p, donc p = f(a) − f'(a) × a, et y = f'(a)x + f(a) − f'(a)a, c'est-à-dire <span class="m">y = f'(a)(x − a) + f(a)</span>. Si tu l'oublies, la méthode ci-dessus suffit.</p></details></div>`,
+setup(){},
+ex:[
+ {head:`On sait que f(1) = −2 et f'(1) = 4.`,q:`1. La pente de la tangente : m = ?`,a:[4,1],h:'La pente de la tangente, c\'est f\'(1).'},
+ {q:`2. La tangente passe par le point…`,t:'c',o:['(1 ; −2)','(1 ; 4)','(−2 ; 4)'],c:0,h:'Le point de contact : abscisse a = 1, ordonnée f(1) = −2.'},
+ {q:`3. y = 4x + p passe par (1 ; −2) : −2 = 4 × 1 + p. Donc p = ?`,a:[-6,1],h:'−2 = 4 + p, donc p = −2 − 4.'},
+ {q:`Équation de la tangente : y = m x + p.`,t:'eq',a:[[4,1],[-6,1]],h:'m = 4 et p = −6.',win:()=>tanPic(null,null,1,[-1,4],[-6,8],{fa:-2,m:4,sy:2})},
+ {head:`On sait que f(3) = 5 et f'(3) = −1.`,q:`La tangente est y = −x + p et passe par (3 ; 5). p = ?`,a:[8,1],h:'5 = −3 + p, donc p = 5 + 3.'},
+ {q:`Équation de la tangente : y = m x + p.`,t:'eq',a:[[-1,1],[8,1]],h:'m = −1 et p = 8.',win:()=>tanPic(null,null,3,[0,7],[0,9],{fa:5,m:-1})},
+ {head:`f(x) = x² − 4x + 1, tangente en a = 3.`,q:`Calcule f(3) (la hauteur du point A).`,a:[-2,1],h:'On remplace x par 3 dans f(x) : 9 − 12 + 1.'},
+ {q:`f(3 + h) − f(3) = ?`,t:'c',o:['2h + h²','6h + h²','h² + 2h + 1'],c:0,h:'(3 + h)² − 4(3 + h) + 1 = 9 + 6h + h² − 12 − 4h + 1 = −2 + 2h + h². Puis on enlève f(3) = −2.'},
+ {q:`Le taux ${F('f(3 + h) − f(3)','h')} = ?`,t:'c',o:['2 + h','2h + h','2'],c:0,h:'On coupe : 2h/h + h²/h.'},
+ {q:`f'(3) = ? (la pente)`,a:[2,1],h:'Quand h tend vers 0, 2 + h tend vers 2.'},
+ {q:`y = 2x + p passe par A(3 ; −2). p = ?`,a:[-8,1],h:'−2 = 2 × 3 + p = 6 + p, donc p = −8.'},
+ {q:`Équation de la tangente : y = m x + p.`,t:'eq',a:[[2,1],[-8,1]],h:'m = 2 et p = −8. Vérifie : 2 × 3 − 8 = −2 = f(3).',win:()=>tanPic(x=>x*x-4*x+1,x=>2*x-4,3,[-1,6],[-4,6])},
+ {head:`f(x) = 2x² + x − 1, tangente en a = −1.`,q:`Calcule f(−1) (la hauteur).`,a:[0,1],h:'2 × (−1)² + (−1) − 1 = 2 − 1 − 1.'},
+ {q:`f(−1 + h) − f(−1) = ?`,t:'c',o:['2h² − 3h','2h² + h','2h² − 5h'],c:0,h:'2(−1 + h)² + (−1 + h) − 1 = 2(1 − 2h + h²) − 2 + h = 2h² − 3h.'},
+ {q:`f'(−1) = ? (la pente)`,a:[-3,1],h:'Taux = 2h − 3, qui tend vers −3.'},
+ {q:`y = −3x + p passe par A(−1 ; 0). p = ?`,a:[-3,1],h:'0 = −3 × (−1) + p = 3 + p, donc p = −3.'},
+ {q:`Équation de la tangente : y = m x + p.`,t:'eq',a:[[-3,1],[-3,1]],h:'m = −3 et p = −3. Vérifie : −3 × (−1) − 3 = 0 = f(−1).',win:()=>tanPic(x=>2*x*x+x-1,x=>4*x+1,-1,[-3,2],[-3,8])},
+ {head:`Retour à la voiture qui freine : d(t) = 20t − t². Tangente à la courbe de d en t = 3 (on sait d(3) = 51 et d'(3) = 14).`,q:`y = 14t + p passe par (3 ; 51). p = ?`,a:[9,1],h:'51 = 14 × 3 + p = 42 + p, donc p = 51 − 42.'},
+ {q:`Équation : y = m t + p.`,var:'t',t:'eq',a:[[14,1],[9,1]],h:'m = 14 et p = 9.'},
+ {q:`Dans cette équation, le coefficient 14 représente…`,t:'c',o:['la vitesse de la voiture à t = 3 s','la distance parcourue à t = 3 s','la durée du freinage'],c:0,h:'La pente de la tangente à la courbe des distances, c\'est la vitesse instantanée.'}
+]});
+
+/* ---------- moteur ---------- */
+function cross(id,list,mode){
+  mode=mode||'prod';
+  const TOP=mode==='prod'?[0,2]:[0,3], BOT=mode==='prod'?[1,3]:[1,2];
+  const POS=['1er','2e','3e','4e'];
+  let k=0,O,N,sel=null,log=[];const T=$('#'+id+'T');
+  list.forEach((x,i)=>{const b=document.createElement('button');b.innerHTML=mode==='prod'?`${x[0]}/${x[1]} × ${x[2]}/${x[3]}`:`(${x[0]}/${x[1]}) / (${x[2]}/${x[3]})`;b.onclick=()=>{k=i;reset()};T.appendChild(b)});
+  function reset(){O=[...list[k]];N=[...O];sel=null;log=[];msg(mode==='prod'?'Clique sur un nombre en haut, puis sur un nombre en bas.':'Clique sur deux nombres que tu veux simplifier ensemble.');draw()}
+  function msg(t){$('#'+id+'m').innerHTML=t}
+  function tl(i){const ch=N[i]!==O[i];return `<span class="tl ${N[i]===1&&ch?'one':''} ${sel===i?'sel':''}" data-i="${i}">${mode==='dbl'?`<span class="pos">${POS[i]}</span>`:''}${ch?`<s>${O[i]}</s><span class="rest">${N[i]}</span>`:O[i]}</span>`}
+  const small=(a,b)=>`<span class="tiles"><span class="tr">${tl(a)}</span><span class="ln"></span><span class="tr">${tl(b)}</span></span>`;
+  function canMore(){return TOP.some(a=>BOT.some(b=>gcd(N[a],N[b])>1))}
+  function draw(){T.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));
+    const expr=mode==='prod'?`${small(0,1)} × ${small(2,3)}`:`<span class="tiles">${small(0,1)}<span class="bigln"></span>${small(2,3)}</span>`;
+    const tn=TOP.map(i=>N[i]),bn=BOT.map(i=>N[i]),P=tn[0]*tn[1],Q=bn[0]*bn[1];
+    const side=`= ${F(tn.join(' × '),bn.join(' × '))} = ${fv(P,Q)}`;
+    $('#'+id).innerHTML=`<div class="cw"><div class="m big">${expr}</div><div class="side">${side}</div></div>`+(log.length?`<ol class="log">${log.map(x=>'<li>'+x+'</li>').join('')}</ol>`:'');
+    $('#'+id).querySelectorAll('.tl').forEach(t=>t.onclick=()=>click(+t.dataset.i));
+    if(!canMore()&&log.length)msg(`Plus rien à simplifier : il reste ${F(tn.join(' × '),bn.join(' × '))} = ${fv(P,Q)}. On a multiplié de petits nombres, c'est déjà simplifié.`);
+    else if(!canMore())msg(`Ici, aucun nombre du haut n'a de diviseur commun avec un nombre du bas : rien ne se simplifie. On multiplie directement : ${F(tn.join(' × '),bn.join(' × '))} = ${fv(P,Q)}.`)}
+  function click(i){
+    if(sel===null||sel===i){sel=sel===i?null:i;draw();return}
+    const a=sel,b=i;sel=null;
+    const sameSide=(TOP.includes(a)&&TOP.includes(b))||(BOT.includes(a)&&BOT.includes(b));
+    if(sameSide){msg(mode==='dbl'?`Le ${POS[a]} et le ${POS[b]} finissent tous les deux ${TOP.includes(a)?'en haut':'en bas'} : on ne peut pas les simplifier ensemble. Il faut un nombre qui finit en haut et un qui finit en bas.`:'Ces deux nombres sont du même côté : il faut un nombre du haut et un nombre du bas.');draw();return}
+    const g=gcd(N[a],N[b]);
+    if(g>1){log.push(`${N[a]} et ${N[b]} : on divise les deux par ${g} → il reste ${N[a]/g} et ${N[b]/g}.`);msg('On barre les deux nombres et on écrit à côté ce qu\'il reste.');N[a]/=g;N[b]/=g;draw();
+      [a,b].forEach(j=>{const t=$('#'+id).querySelector(`[data-i="${j}"]`);t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),300)})}
+    else{msg(`${N[a]} et ${N[b]} n'ont pas de diviseur commun (autre que 1). Essaie une autre paire.`);draw()}
+  }
+  $('#'+id+'R').onclick=reset;reset();
+}
+
+let cur=0;
+function go(i){cur=i;window.scrollTo(0,0);if(i===0)home();else if(i>LV.length)bilan();else level(i)}
+function home(){
+  const[n,t]=totalPts();
+  let h=`<div class="card"><h2>Dérivée : vitesse et tangente</h2><p class="lead">Quatre niveaux, du plus facile au plus difficile. Chaque niveau commence par une explication à manipuler, puis des exercices. Si tu bloques, demande un indice : il n'y a pas de pénalité.</p>
+  <div class="bar"><div style="width:${t?n/t*100:0}%"></div></div><span class="small">${n} exercices réussis sur ${t}</span></div><div class="home">`;
+  LV.forEach((l,i)=>{const r=st[l.id]||{},ok=l.ex.filter((e,j)=>r[j]&&r[j].ok).length,all=ok===l.ex.length;
+    h+=`<button class="lvl ${all?'done':''}" onclick="go(${i+1})"><span class="n">${i+1}</span><span><span class="t">${l.title}</span><span class="s">${l.sub}</span></span><span class="st">${ok?ok+' / '+l.ex.length:''}</span></button>`});
+  h+=`<button class="lvl" onclick="go(${LV.length+1})"><span class="n">✓</span><span><span class="t">Mon bilan</span><span class="s">à envoyer à ma mentore</span></span></button></div>`;
+  $('#main').innerHTML=h;updPts();
+}
+function level(i){
+  const l=LV[i-1];const r=rec(l.id);
+  let h=l.intro()+`<div class="card"><h3>À toi de jouer</h3><p class="small">Écris une fraction avec / (par exemple 3/4 ou -2/3), un entier simplement (par exemple 6 ou -2). Donne le résultat simplifié.</p><div id="exs"></div></div>`;
+  h+=`<div class="nav"><button onclick="go(${i-1})">← ${i>1?'Niveau précédent':'Menu'}</button><button class="primary" onclick="go(${i+1})">${i<LV.length?'Niveau suivant →':'Mon bilan →'}</button></div>`;
+  $('#main').innerHTML=h;l.setup();
+  const box=$('#exs');
+  l.ex.forEach((e,j)=>{const d=document.createElement('div');d.className='ex'+(r[j]&&r[j].ok?' ok':'');
+    const lab=e.lab?`<span class="small">${e.lab} :</span>`:'';
+    d.innerHTML=(e.head?`<div class="gh">${e.head}</div>`:'')+`<div class="q"><span class="num">${j+1}</span><span class="m">${e.q}${e.t!=='c'&&e.t!=='eq'&&isExpr(e)?' =':''}</span>${e.t==='c'?'':e.t==='eq'?`<span class="m" style="white-space:nowrap">y = <input class="ri" data-p="m" aria-label="m"> ${e.var||'x'} + <input class="ri" data-p="p" aria-label="p"></span>`:`${lab}<input inputmode="text" autocomplete="off" aria-label="réponse ${j+1}">`}</div>
+    ${e.t==='c'?`<div class="opts">${e.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div>`:`<div class="row"><button class="primary" data-a="v">Vérifier</button><button data-a="h">Indice</button></div>`}
+    ${e.qfig?e.qfig():''}<div class="fb"></div><div class="sol"></div>`;
+    if(e.head)d.style.marginTop='22px';
+    if(j>0&&!e.head&&!(r[j]&&r[j].ok)&&!(r[j-1]&&r[j-1].ok)&&(e.lock||l.lockAll)){d.dataset.lock=1;d.style.display='none'}
+    else if(j>0&&!e.head&&(e.lock||l.lockAll))d.dataset.lock=1;
+    box.appendChild(d);wire(d,e,j,l)});
+  updPts();
+}
+function isExpr(e){const t=plain(e.q);return !t.includes('=')&&!/[.?]$/.test(t)}
+function answerHTML(e){if(e.t==='eq'){const mm=e.a[0],m=(mm[0]===1&&mm[1]===1)?'':(mm[0]===-1&&mm[1]===1)?'−':fv(...mm),pn=e.a[1][0];return `y = ${m}${e.var||'x'} ${pn<0?'− '+fv(-pn,e.a[1][1]):'+ '+fv(pn,e.a[1][1])}`}return e.t==='c'?e.o[e.c]:fv(e.a[0],e.a[1])}
+function wire(d,e,j,l){
+  const r=rec(l.id);const fb=d.querySelector('.fb'),sol=d.querySelector('.sol');
+  const say=(cls,t)=>{fb.className='fb show '+cls;fb.innerHTML=t};
+  const win=()=>{d.classList.add('ok');if(e.win){sol.classList.add('show');sol.innerHTML=e.win()}const nx=d.nextElementSibling;if(nx&&nx.dataset.lock&&nx.style.display==='none'){nx.style.display='';nx.style.animation='none'}const first=!r[j]||!r[j].tries;r[j]=Object.assign(r[j]||{},{ok:true});save();updPts();cheer(first?null:'Bien joué, tu as trouvé !');
+    say('ok',`<b>${first?'Exact !':'Oui, c\'est ça !'}</b> ${e.t!=='c'&&isExpr(e)?'<span class="m">'+e.q+' = '+answerHTML(e)+'</span>':(e.t==='c'?'':'Réponse : <span class="m">'+answerHTML(e)+'</span>')}`)};
+  const miss=(msg)=>{r[j]=r[j]||{};r[j].tries=(r[j].tries||0)+1;save();
+    say('ko',msg+(r[j].tries>=2?' <button class="lk" style="margin-left:6px;padding:3px 10px;font-size:14px">Voir la correction</button>':''));
+    const lk=fb.querySelector('.lk');if(lk)lk.onclick=()=>{sol.classList.add('show');sol.innerHTML=`${e.h}<br>Réponse : <span class="m">${answerHTML(e)}</span>`;r[j].seen=1;save()}};
+  if(e.t==='c'){
+    d.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+      if(k===e.c){b.classList.add('okb');d.querySelectorAll('.opts button').forEach(x=>x.disabled=true);win()}
+      else{b.classList.add('ko');miss('Pas tout à fait. '+e.h)}});
+    return;
+  }
+  if(e.t==='eq'){const ins=[...d.querySelectorAll('input')];
+    const chk=()=>{const p=ins.map(x=>parse(x.value));if(p.some(x=>!x)){say('hint','Remplis les deux cases : m (la pente) et p (l\'ordonnée à l\'origine). Par exemple 3 et -5, ou 3/2 et 1/2.');return}
+      const ok=p.map((x,i)=>{const[n,dd]=red(x.n,x.d);return n===e.a[i][0]&&dd===e.a[i][1]});
+      if(ok[0]&&ok[1]){ins.forEach(x=>x.disabled=true);d.querySelectorAll('.row button').forEach(x=>x.disabled=true);win();return}
+      if(ok[0])miss('La pente m est juste. Pour p : la droite passe par le point de contact, remplace x et y par ses coordonnées.');
+      else if(ok[1])miss('p est juste, mais pas la pente. La pente, c\'est f\'(a).');
+      else miss('Pas encore. Rappel : m = f\'(a) (la pente) et le point de contact (a ; f(a)) est sur la droite.')};
+    d.querySelector('[data-a="v"]').onclick=chk;ins.forEach(x=>x.addEventListener('keydown',ev=>{if(ev.key==='Enter')chk()}));
+    d.querySelector('[data-a="h"]').onclick=()=>{say('hint',e.h);r[j]=r[j]||{};r[j].hint=1;save()};return}
+  const inp=d.querySelector('input');
+  const check=()=>{const p=parse(inp.value);
+    if(!p){say('hint','Je ne comprends pas cette réponse. Écris par exemple 3/4, -2/3 ou 5.');return}
+    const[n,dd]=red(p.n,p.d);
+    if(n===e.a[0]&&dd===e.a[1]){
+      if(gcd(p.n,p.d)>1){say('hint',`<b>Juste !</b> Mais ta fraction peut encore se simplifier : divise le haut et le bas par ${gcd(p.n,p.d)}.`);return}
+      inp.disabled=true;d.querySelectorAll('.row button').forEach(x=>x.disabled=true);win();return}
+    if(n===-e.a[0]&&dd===e.a[1]&&n!==0){miss('Presque : c\'est le <u>signe</u> qui ne va pas. Vérifie la règle des signes.');return}
+    if(e.a[1]!==1&&n===e.a[1]&&dd===e.a[0]){miss('Tu as trouvé l\'inverse de la réponse : le haut et le bas sont échangés.');return}
+    miss('Pas encore. Clique sur Indice si tu veux de l\'aide.')};
+  d.querySelector('[data-a="v"]').onclick=check;
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')check()});
+  d.querySelector('[data-a="h"]').onclick=()=>{say('hint',e.h);r[j]=r[j]||{};r[j].hint=1;save()};
+}
+function plain(html){const d=document.createElement('div');d.innerHTML=html;
+  const w=n=>{if(n.nodeType===3)return n.textContent;if(n.classList&&n.classList.contains('fr')){const c=n.children;const a=w(c[0]),b=w(c[1]);const p=x=>/^[−-]?\w+$/.test(x.trim())?x.trim():'('+x.trim()+')';return p(a)+'/'+p(b)}
+    const t=[...n.childNodes].map(w).join('');if(n.tagName==='SUP')return '^'+(t.length>1?'('+t+')':t);return t};
+  return w(d).replace(/\s+/g,' ').trim()}
+function report(){
+  let t='Bilan · Dérivée : vitesse et tangente\n\n';const[n,T]=totalPts();t+=`Exercices réussis : ${n} / ${T}\n\n`;
+  LV.forEach((l,i)=>{const r=st[l.id]||{};const ok=l.ex.filter((e,j)=>r[j]&&r[j].ok).length;
+    const first=l.ex.filter((e,j)=>r[j]&&r[j].ok&&!r[j].tries&&!r[j].hint).length;
+    t+=`Niveau ${i+1} · ${l.title} : ${ok} / ${l.ex.length} réussis, dont ${first} du premier coup sans indice\n`;
+    l.ex.forEach((e,j)=>{const x=r[j];if(!x)return;const q=plain(e.q);
+      if(x.tries||x.hint||!x.ok)t+=`   - ex. ${j+1} : ${q.replace(/\s+/g,' ').trim()} → ${x.ok?'réussi':'pas encore réussi'}${x.tries?', '+x.tries+' erreur(s)':''}${x.hint?', indice utilisé':''}${x.seen?', correction vue':''}\n`});
+  });
+  return t;
+}
+function bilan(){
+  const t=report();
+  $('#main').innerHTML=`<div class="card"><h2>Mon bilan</h2><p class="lead">Envoie ce bilan à ta mentore : elle verra ce qui est acquis et ce qu'on reprend ensemble.</p>
+  <textarea id="rep" readonly>${t.replace(/</g,'&lt;')}</textarea>
+  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a id="mail" class="primary" style="text-decoration:none"><button class="primary">Envoyer par e-mail</button></a><button id="cp">Copier le texte</button><button id="rs">Tout recommencer</button></div>
+  <p class="small" id="cpm"></p></div><div class="nav"><button onclick="go(0)">← Menu</button><span></span></div>`;
+  $('#mail').href='mailto:amina.mentoring@protonmail.com?subject='+encodeURIComponent('Bilan dérivée : vitesse et tangente')+'&body='+encodeURIComponent(t);
+  $('#cp').onclick=()=>{const ta=$('#rep');ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>$('#cpm').textContent='Copié !').catch(()=>{$('#cpm').textContent=ok?'Copié !':'Sélectionne le texte et copie-le.'});else $('#cpm').textContent=ok?'Copié !':'Sélectionne le texte et copie-le.'};
+  $('#rs').onclick=()=>{if(confirmReset()){st={};save();go(0)}};
+}
+let resetArm=false;function confirmReset(){if(resetArm)return true;resetArm=true;$('#cpm').textContent='Clique encore une fois sur « Tout recommencer » pour effacer tes réponses.';setTimeout(()=>resetArm=false,4000);return false}
+go(0);
+</script>
+</body>
+</html>
